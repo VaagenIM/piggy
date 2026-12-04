@@ -403,3 +403,19 @@
     transition: none !important;
   }
 }
+
+/* Assignment worklist distinction and local completion marker */
+.assignment-page .toc-sidebar__list--nested {
+  padding-left: 0.9rem;
+}
+
+.assignment-page .toc-sidebar__list--nested .toc-sidebar__link {
+  font-size: 0.9em;
+  opacity: 0.78;
+}
+
+.toc-sidebar__link[data-toc-done]::after {
+  content: " ✓";
+  font-weight: 700;
+  color: var(--piggy-button-active);
+}

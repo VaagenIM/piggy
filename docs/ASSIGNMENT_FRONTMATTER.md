@@ -40,6 +40,10 @@ data prevents startup.
 | `description` | string | Optional | Used for card descriptions and as an `og:description`/`twitter:description` fallback. |
 | `summary` | string | Optional | If omitted, auto-generated from the first ~200 characters of the rendered HTML body (`piggy/caching.py`, `generate_summary_from_mkdocs_html`). Used as a lower-priority `og:description` fallback than `description`. |
 | `page_type` | string | Optional | Reader-facing type: `tutorial`, `how-to`, `explanation`, `reference` or `assignment`. It is separate from `meta.json.type`; see the glossary contract below. |
+| `goal` | string | Optional (`assignment`) | Short goal rendered in the structured assignment brief card at the top of `page_type: assignment` pages. |
+| `deliverables` | list of strings (or string) | Optional (`assignment`) | Deliverables shown as concise items in the assignment brief card on `page_type: assignment` pages. |
+| `done_when` | string | Optional (`assignment`) | Completion criterion shown in the assignment brief card on `page_type: assignment` pages. |
+| `start_here` | string or `{label, target}` | Optional (`assignment`) | Optional anchor (`#...`) or relative path button rendered in the assignment brief card to jump straight to the first action. |
 | `concepts` | list of IDs | Optional | Glossary IDs that this page explains or uses. Assignments are shown as "Brukes i"; other pages as "Forklares i". |
 | `reference_kind` | string | Glossary pages | Set to `glossary` together with `page_type: reference` to identify a glossary entry and allow filenames without a level number. |
 | `glossary` | object | Glossary pages | Structured entry metadata: stable `id`, `term`, optional `english`, `admitted` synonyms, relation lists (`is_a`, `part_of`, `uses`, `related`), optional `disambiguation` and `legacy_paths`. Relation values are glossary IDs. |

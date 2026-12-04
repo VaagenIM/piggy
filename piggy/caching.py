@@ -1,3 +1,4 @@
+import os
 import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
@@ -13,6 +14,11 @@ from piggy import (
     AssignmentTemplate,
     PIGGYBANK_FOLDER,
     Visibility,
+)
+from piggy.assignment_ui import (
+    build_assignment_brief,
+    build_assignment_navigation,
+    get_assignment_ui_labels,
 )
 from piggy.emotes import EMOTES
 from piggy.exceptions import PiggyHTTPException, PiggyErrorException
@@ -242,9 +248,32 @@ def _render_assignment(p: Path, extra_metadata=None) -> Response:
         }
     )
 
-    # Set the title to the assignment's title
-    if "title" in sections["meta"]:
-        all_metadata["title"] = sections["meta"]["title"]
+    # Let translated frontmatter override title and assignment brief fields when present
+    for key in ("title", "goal", "deliverables", "done_when", "start_here"):
+        if key in sections["meta"]:
+            all_metadata[key] = sections["meta"][key]
+
+    relative_assignment_path = assignment_path.resolve().relative_to(PIGGYBANK_FOLDER.resolve()).as_posix()
+    book_navigation = BOOK_INDEX.get(relative_assignment_path)
+    normalized_topic = normalize_path_to_str(
+        assignment_path.parent.resolve().relative_to(PIGGYBANK_FOLDER.resolve()).as_posix(),
+        normalize_page_path=True,
+        normalize_url=True,
+    )
+    topic_url = f"/{ASSIGNMENT_ROUTE}/{normalized_topic}"
+    use_github_pages = bool(os.environ.get("GITHUB_PAGES", False))
+    assignment_navigation = build_assignment_navigation(
+        all_metadata.get(AssignmentTemplate.LEVELS_DATA.name),
+        assignment_data.get("level"),
+        topic_url,
+        language=lang,
+        github_pages=use_github_pages,
+        book_navigation=book_navigation,
+        page_type=all_metadata.get("page_type"),
+    )
+    assignment_brief = build_assignment_brief(all_metadata, language=lang)
+    assignment_ui_labels = get_assignment_ui_labels(lang)
+    assignment_progress_key = str(meta.get("uuid") or relative_assignment_path)
 
     render = render_template(
         AssignmentTemplate.ASSIGNMENT.template,
@@ -252,7 +281,11 @@ def _render_assignment(p: Path, extra_metadata=None) -> Response:
         meta=all_metadata,
         current_language=current_language,
         supported_languages=get_supported_languages(assignment_path=assignment_path),
-        book_navigation=BOOK_INDEX.get(assignment_path.resolve().relative_to(PIGGYBANK_FOLDER.resolve()).as_posix()),
+        book_navigation=book_navigation,
+        assignment_navigation=assignment_navigation,
+        assignment_brief=assignment_brief,
+        assignment_ui_labels=assignment_ui_labels,
+        assignment_progress_key=assignment_progress_key,
         referenced_by=get_referenced_by(meta, assignment_path, PIGGYMAP, lang),
         media_abspath=f"/{MEDIA_ROUTE}/{p.parent}",
         abspath=f"/{ASSIGNMENT_ROUTE}/{p}",
