@@ -23,11 +23,20 @@
       {% include "partials/parts/book-pagination.html" %}
     </div>
   {% endif %}
+  {% set is_assignment_page = meta is defined and meta.page_type == 'assignment' %}
   {% set page_body %}
+    {% if not book_navigation and assignment_navigation is defined and assignment_navigation %}
+      {% include "partials/parts/assignment-steps.html" %}
+    {% endif %}
+
     <div class="assignment-page-header">
       <h1 class="page-title assignment-heading">{{ content.heading }}</h1>
       {% include "partials/parts/relevant_pages.html" %}
     </div>
+
+    {% if assignment_brief is defined and assignment_brief %}
+      {% include "partials/parts/assignment-brief.html" %}
+    {% endif %}
 
     {% if book_navigation and book_navigation.current_index == 0 %}
       <nav class="book-contents" aria-label="Innholdsfortegnelse">
@@ -54,10 +63,28 @@
 
     {% if book_navigation %}
       {% include "partials/parts/book-pagination.html" %}
+    {% elif assignment_navigation is defined and assignment_navigation %}
+      {% include "partials/parts/assignment-pagination.html" %}
     {% endif %}
   {% endset %}
   {% if meta is defined and meta.reference_kind == 'glossary' %}
     <div class="glossary-page">{{ page_body | safe }}</div>
+  {% elif is_assignment_page %}
+    <div
+      class="assignment-page"
+      data-page-type="assignment"
+      {% if assignment_progress_key is defined and assignment_progress_key %}data-assignment-progress-key="{{ assignment_progress_key | e }}"{% endif %}
+      {% if assignment_ui_labels is defined and assignment_ui_labels %}
+        data-label-progress="{{ assignment_ui_labels.progress_label | e }}"
+        data-label-local-note="{{ assignment_ui_labels.progress_local_note | e }}"
+        data-label-reset="{{ assignment_ui_labels.progress_reset | e }}"
+        data-label-mark-done="{{ assignment_ui_labels.mark_done | e }}"
+        data-label-marked-done="{{ assignment_ui_labels.marked_done | e }}"
+        data-label-done-suffix="{{ assignment_ui_labels.parts_done_suffix | e }}"
+        data-label-of="{{ assignment_ui_labels.of_word | e }}"
+      {% endif %}>
+      {{ page_body | safe }}
+    </div>
   {% else %}
     {{ page_body | safe }}
   {% endif %}
@@ -65,4 +92,9 @@
   <script
     src="{{ url_for('static', filename='js/components/markdown-toc.js') }}"
     defer></script>
+  {% if is_assignment_page %}
+    <script
+      src="{{ url_for('static', filename='js/components/assignment-progress.js') }}"
+      defer></script>
+  {% endif %}
 {% endblock %}
