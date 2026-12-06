@@ -5,7 +5,7 @@
     <ol class="assignment-steps__list">
       {% for step in assignment_navigation.steps %}
         <li
-          class="assignment-steps__item{% if step.is_current %}is-current{% endif %}">
+          class="assignment-steps__item{{ ' is-current' if step.is_current else '' }}">
           {% if step.is_current %}
             <span class="assignment-steps__link is-current" aria-current="page">
               <span class="assignment-steps__badge">{{ step.number }}</span>

@@ -43,7 +43,7 @@ data prevents startup.
 | `goal` | string | Optional (`assignment`) | Short goal rendered in the structured assignment brief card at the top of `page_type: assignment` pages. |
 | `deliverables` | list of strings (or string) | Optional (`assignment`) | Deliverables shown as concise items in the assignment brief card on `page_type: assignment` pages. |
 | `done_when` | string | Optional (`assignment`) | Completion criterion shown in the assignment brief card on `page_type: assignment` pages. |
-| `start_here` | string or `{label, target}` | Optional (`assignment`) | Optional anchor (`#...`) or relative path button rendered in the assignment brief card to jump straight to the first action. |
+| `start_here` | string or `{label, target}` | Optional (`assignment`) | Optional button in the assignment brief card that jumps straight to the first action. The target must be an anchor (`#...`) or a root-relative path (`/...`); other values, external URLs and `javascript:` are ignored. |
 | `concepts` | list of IDs | Optional | Glossary IDs that this page explains or uses. Assignments are shown as "Brukes i"; other pages as "Forklares i". |
 | `reference_kind` | string | Glossary pages | Set to `glossary` together with `page_type: reference` to identify a glossary entry and allow filenames without a level number. |
 | `glossary` | object | Glossary pages | Structured entry metadata: stable `id`, `term`, optional `english`, `admitted` synonyms, relation lists (`is_a`, `part_of`, `uses`, `related`), optional `disambiguation` and `legacy_paths`. Relation values are glossary IDs. |
