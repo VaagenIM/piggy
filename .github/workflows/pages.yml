@@ -100,7 +100,8 @@ jobs:
       # After the cache is saved, so the next run starts from the original addresses.
       # A content update runs this workflow from develop, but builds main: skip the move until main has the script.
       - name: Move the site to /piggy/ and point to the new Piggy
-        if: hashFiles('.github/workflows/scripts/move-to-subpath.py') != ''
+        # Off until the domain moves: the site only works under /piggy/ afterwards. Then set the variable SITE_MOVED=true.
+        if: vars.SITE_MOVED == 'true' && hashFiles('.github/workflows/scripts/move-to-subpath.py') != ''
         run: python .github/workflows/scripts/move-to-subpath.py .github/workflows/demo
 
       - name: Name artifact for this build attempt
