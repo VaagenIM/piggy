@@ -96,6 +96,11 @@ jobs:
             .github/workflows/.demo-state.json
           key: pages-main-${{ github.run_id }}
 
+      # The new Piggy has piggy.iktim.no (piggyvisor#158); this site lives at https://vaagenim.github.io/piggy/.
+      # After the cache is saved, so the next run starts from the original addresses.
+      - name: Move the site to /piggy/ and point to the new Piggy
+        run: python .github/workflows/scripts/move-to-subpath.py .github/workflows/demo
+
       - name: Name artifact for this build attempt
         id: artifact-name
         run: echo "name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
