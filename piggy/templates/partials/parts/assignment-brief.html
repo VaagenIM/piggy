@@ -1,0 +1,51 @@
+{% if assignment_brief %}
+  <section
+    class="assignment-brief"
+    aria-label="{{ assignment_brief.labels.overview | e }}">
+    <dl class="assignment-brief__list">
+      {% if assignment_brief.goal %}
+        <div class="assignment-brief__row">
+          <dt class="assignment-brief__term">
+            {{ assignment_brief.labels.goal | e }}
+          </dt>
+          <dd class="assignment-brief__desc">
+            {{ assignment_brief.goal | e }}
+          </dd>
+        </div>
+      {% endif %}
+      {% if assignment_brief.deliverables %}
+        <div class="assignment-brief__row">
+          <dt class="assignment-brief__term">
+            {{ assignment_brief.labels.deliverables | e }}
+          </dt>
+          <dd class="assignment-brief__desc">
+            <ul class="assignment-brief__deliverables">
+              {% for item in assignment_brief.deliverables %}
+                <li class="assignment-brief__deliverable">{{ item | e }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
+        </div>
+      {% endif %}
+      {% if assignment_brief.done_when %}
+        <div class="assignment-brief__row">
+          <dt class="assignment-brief__term">
+            {{ assignment_brief.labels.done_when | e }}
+          </dt>
+          <dd class="assignment-brief__desc">
+            {{ assignment_brief.done_when | e }}
+          </dd>
+        </div>
+      {% endif %}
+    </dl>
+    {% if assignment_brief.start_here %}
+      <div class="assignment-brief__actions">
+        <a
+          class="assignment-brief__start"
+          href="{{ assignment_brief.start_here.href | e }}">
+          {{ assignment_brief.start_here.label | e }}
+        </a>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

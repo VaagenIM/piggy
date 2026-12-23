@@ -1,0 +1,34 @@
+{% if assignment_navigation and (assignment_navigation.previous or assignment_navigation.next) %}
+  <nav
+    class="assignment-pagination"
+    aria-label="{{ assignment_navigation.labels.pagination_nav | e }}">
+    {% if assignment_navigation.previous %}
+      <a
+        class="assignment-pagination__link assignment-pagination__link--prev"
+        href="{{ assignment_navigation.previous.url | e }}">
+        <span class="assignment-pagination__direction"
+          >← {{ assignment_navigation.labels.previous | e }}:
+          {{ assignment_navigation.previous.label | e }}</span
+        >
+        <span class="assignment-pagination__title"
+          >{{ assignment_navigation.previous.title | e }}</span
+        >
+      </a>
+    {% else %}
+      <span class="assignment-pagination__spacer" aria-hidden="true"></span>
+    {% endif %}
+    {% if assignment_navigation.next %}
+      <a
+        class="assignment-pagination__link assignment-pagination__link--next"
+        href="{{ assignment_navigation.next.url | e }}">
+        <span class="assignment-pagination__direction"
+          >{{ assignment_navigation.labels.next | e }}:
+          {{ assignment_navigation.next.label | e }} →</span
+        >
+        <span class="assignment-pagination__title"
+          >{{ assignment_navigation.next.title | e }}</span
+        >
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}
