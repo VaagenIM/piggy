@@ -87,6 +87,15 @@ def remove_unused_pyodide_assets(body: str) -> str:
     return PYODIDE_UNUSED_ASSETS_RE.sub("", body)
 
 
+# The lightbox plugin also wraps embedded videos in a link, which ends up empty next to the player
+EMPTY_LIGHTBOX_LINK_RE = re.compile(r"<a\b(?=[^>]*\bclass=[\"']?glightbox\b)[^>]*>\s*</a>")
+
+
+def remove_empty_lightbox_links(body: str) -> str:
+    """Drop lightbox links without an image: they can be tabbed to, and show up as a broken slide."""
+    return EMPTY_LIGHTBOX_LINK_RE.sub("", body)
+
+
 FRONTMATTER_RE = re.compile(r"\A(---[ \t]*\n)(.*?)(^(?:---|\.\.\.)[ \t]*(?:\n|\Z))", re.DOTALL | re.MULTILINE)
 
 
@@ -213,6 +222,7 @@ def _render_assignment(p: Path, extra_metadata=None) -> Response:
         sections["body"] = relativize_shortlinks(sections["body"])
         sections["head"] = remove_turtleconverter_stylesheets(sections["head"])
         sections["body"] = remove_unused_pyodide_assets(relabel_pyodide_editors(sections["body"]))
+        sections["body"] = remove_empty_lightbox_links(sections["body"])
         if lang:
             sections["body"] = use_translated_attachments(
                 sections["body"], assignment_path.parent / "attachments", lang
