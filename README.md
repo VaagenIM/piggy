@@ -1,7 +1,11 @@
 # piggy - Oppgavebank for IKT & IM VG1/VG2
 
-[![GitHub Pages](https://badgen.net/badge/visit/github%20pages/?icon=chrome)](https://piggy.iktim.no)
-[![GitHub Pages Edge](https://badgen.net/badge/visit/demo%20pages/?icon=chrome)](https://piglet.iktim.no)
+> [!IMPORTANT]
+> **This is the old Piggy. It is archived and no longer updated.**
+>
+> - **The new Piggy:** https://piggy.iktim.no
+> - **The new code and content:** [piggy2.0](https://github.com/VaagenIM/piggy2.0) and [piggybank2.0](https://github.com/VaagenIM/piggybank2.0). Both are private, so the links only work if you have access.
+> - **The old site:** still available at https://vaagenim.github.io/piggy/
 
 Install dev:
 
@@ -18,8 +22,6 @@ Or just run the `install.sh` script
 - [Folder `meta.json` reference](docs/METADATA.md)
 - [Assignment frontmatter reference](docs/ASSIGNMENT_FRONTMATTER.md)
 - [Emotes (`:name:` shortcodes)](docs/EMOTES.md)
-
-🚧 Construction in progress. 🚧
 
 ## Bøker og kapitler
 
