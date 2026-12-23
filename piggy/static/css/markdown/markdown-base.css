@@ -51,7 +51,22 @@
 }
 
 .glightbox-open {
-  overflow: initial !important;
+  /* Keep the page's own `overflow-x: clip` (see elements.css), or a horizontal
+     scrollbar appears while an image is open. */
+  overflow: clip visible !important;
+}
+
+/* Never open an image smaller than it is on the page. */
+.glightbox-container .gslide-image img {
+  min-width: min(95vw, 30rem);
+  object-fit: contain;
+}
+
+/* An svg without a width of its own has no size to open at, so fill the window
+   (glightbox sets `width: auto` inline). */
+.glightbox-container .gslide-image img[src*=".svg" i] {
+  width: 95vw !important;
+  max-width: 95vw;
 }
 
 :root {
