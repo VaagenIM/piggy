@@ -3,9 +3,9 @@
 > [!IMPORTANT]
 > **This is the old Piggy. It is archived and no longer updated.**
 >
-> - **The new Piggy:** https://piggy.iktim.no
+> - **The new Piggy:** https://piglet.iktim.no
 > - **The new code and content:** [piggy2.0](https://github.com/VaagenIM/piggy2.0) and [piggybank2.0](https://github.com/VaagenIM/piggybank2.0). Both are private, so the links only work if you have access.
-> - **The old site:** still available at https://vaagenim.github.io/piggy/
+> - **The old site:** still available at https://piggy.iktim.no/
 
 Install dev:
 

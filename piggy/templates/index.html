@@ -3,6 +3,21 @@
 
 {% block base %}
   <div class="overview home">
+    {% if github_pages %}
+      {%
+        with
+        notice_id="piggy-2",
+        title="Vi jobber med en ny versjon av Piggy!",
+        message="Denne siden oppdateres ikke lenger.",
+        question="Vil du prøve nye Piggy?",
+        detail="Du kan fortsatt bruke oppgavene her, eller ta en titt på det vi lager.",
+        href="https://piglet.iktim.no/",
+        action="Besøk nye Piggy",
+        dismiss="Bli på gamle Piggy"
+      %}
+        {% include "partials/parts/site_notice.html" %}
+      {% endwith %}
+    {% endif %}
     <header class="overview-header home-header">
       <img
         class="home-header-icon"
