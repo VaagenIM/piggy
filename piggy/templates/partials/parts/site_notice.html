@@ -1,0 +1,53 @@
+{% macro character(name) %}
+  <img
+    src="{{ url_for('static', filename='img/emotes/' ~ name ~ '.webp') }}"
+    alt=""
+    width="72"
+    height="72" />
+{% endmacro %}
+
+<aside class="site-notice" aria-label="{{ title | e }}">
+  {{ character('spot-waves') }}
+  <p>
+    <strong>{{ title | e }}</strong>
+    {{ message | e }}
+  </p>
+  <a class="piggy-button piggy-button--l" href="{{ href | e }}">
+    {{ action | e }} <span aria-hidden="true">→</span>
+  </a>
+  {{ character('rose-celebrates') }}
+</aside>
+
+<dialog
+  class="site-welcome"
+  data-notice="{{ notice_id | e }}"
+  aria-labelledby="welcome-title"
+  aria-describedby="welcome-message">
+  <div class="welcome-friends">
+    {{ character('spot-waves') }}
+    {{ character('rose-celebrates') }}
+  </div>
+  <h2 id="welcome-title">{{ question | e }}</h2>
+  <p id="welcome-message">{{ message | e }} {{ detail | e }}</p>
+  <form method="dialog">
+    <a class="piggy-button piggy-button--xl" href="{{ href | e }}">
+      {{ action | e }} <span aria-hidden="true">→</span>
+    </a>
+    <button type="submit" autofocus>{{ dismiss | e }}</button>
+  </form>
+</dialog>
+
+<script>
+  (() => {
+    const dialog = document.querySelector('.site-welcome');
+    if (!dialog.showModal) return;
+    try {
+      const key = 'piggy:welcome:' + dialog.dataset.notice;
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, 'seen');
+      dialog.showModal();
+    } catch {
+      // Keep just the banner if the browser cannot remember the visit.
+    }
+  })();
+</script>
