@@ -20,7 +20,7 @@ class SiteNoticeTest(unittest.TestCase):
         env.globals["url_for"] = lambda endpoint, filename: f"/{endpoint}/{filename}"
         home = env.get_template("index.html")
         pages = home.render(github_pages=True, piggymap={})
-        self.assertEqual(pages.count('href="https://piglet.iktim.no/"'), 2)
+        self.assertEqual(pages.count('href="https://piglet.iktim.no/"'), 1)
         self.assertIn("Denne siden oppdateres ikke lenger.", pages)
-        self.assertIn('method="dialog"', pages)
+        self.assertNotIn("<dialog", pages)
         self.assertNotIn("piglet.iktim.no", home.render(github_pages=False, piggymap={}))
