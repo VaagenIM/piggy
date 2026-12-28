@@ -127,7 +127,7 @@ jobs:
       id-token: write
     steps:
       - name: Wait for the uploaded artifact to be discoverable
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
           ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
